@@ -19,7 +19,7 @@ Real authentication, real database content, real server telemetry, and a CI/CD p
 [![TiDB](https://img.shields.io/badge/TiDB_Cloud-MySQL_8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.tidbcloud.com/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![TypeScript](https://img.shields.io/badge/ESM-Only-3178C6?style=flat-square&logo=javascript&logoColor=white)](#)
-[![Tests](https://img.shields.io/badge/Tests-157%20passing-brightgreen?style=flat-square&logo=jest)](client/tests/)
+[![Tests](https://img.shields.io/badge/Tests-158%20passing-brightgreen?style=flat-square&logo=jest)](docs/TESTING.md)
 [![Security](https://img.shields.io/badge/Security-Hardened-ff6b6b?style=flat-square&logo=shield&logoColor=white)](#security)
 
 [🌐 **Live Site**](https://mk-portfolio-phi-silk.vercel.app/) &nbsp;|&nbsp;
@@ -82,6 +82,10 @@ The public site presents projects, skills, certificates, and contact information
 | **Crawlable routes** | Build-time route docs, sitemap, RSS, llms.txt, 404.html |
 | **Optional integrations** | Gmail API, Cloudinary, Google Gemini (all fail gracefully) |
 
+> **At a glance (verified 30 Nov 2026):** 14 projects · 16 skills · 16 certificates · 6 articles · 12 tools · 158 local tests · 7 CI jobs · 5 workflows · 39 sitemap URLs · 42 route documents.
+>
+> **Honest scope:** one admin identity, four content tables, one API instance. No browser E2E suite, no external uptime monitor, no fabricated traffic or ranking claims. See [TESTING.md](docs/TESTING.md) and [MONITORING.md](docs/MONITORING.md).
+
 ---
 
 ## 🌍 Live Environment
@@ -90,7 +94,7 @@ The public site presents projects, skills, certificates, and contact information
 |---|---|---|---|
 | **Frontend** | Vercel | <https://mk-portfolio-phi-silk.vercel.app> | ![Vercel](https://img.shields.io/badge/vercel-deployed-000000?style=flat&logo=vercel) |
 | **API** | Render | <https://mk-portfolio-api.onrender.com> | ![Render](https://img.shields.io/badge/render-live-46E3B7?style=flat&logo=render) |
-| **API Health** | Render | <https://mk-portfolio-api.onrender.com/api/health> | [![Health](https://img.shields.io/endpoint?url=https://mk-portfolio-api.onrender.com/api/health/badge.json)](https://mk-portfolio-api.onrender.com/api/health) |
+| **API Health** | Render | <https://mk-portfolio-api.onrender.com/api/health> | [![Health](https://img.shields.io/badge/API-health-46E3B7?style=flat)](https://mk-portfolio-api.onrender.com/api/health) |
 | **Live Telemetry** | Vercel+Render | <https://mk-portfolio-phi-silk.vercel.app/system> | Real-time |
 | **Repository** | GitHub | <https://github.com/mayuresh-2601/MK-PORTFOLIO> | Public |
 | **CI/CD** | GitHub Actions | [Pipeline](https://github.com/mayuresh-2601/MK-PORTFOLIO/actions/workflows/docker-ci.yml) | ![CI](https://img.shields.io/github/actions/workflow/status/mayuresh-2601/MK-PORTFOLIO/docker-ci.yml?branch=main&label=CI) |
@@ -98,15 +102,15 @@ The public site presents projects, skills, certificates, and contact information
 
 > **⚡ Free-tier note:** The Render API may take 30–60 seconds to wake after inactivity. The frontend uses a 60-second timeout with a clear loading state.
 >
-> **📅 Last production verification:** 27 November 2026 — 7 CI jobs green, Render & Vercel healthy, all public pages `200`, admin session working, blog layout fix deployed.
+> **📅 Last production verification:** 30 November 2026 — 7 CI jobs green, Render & Vercel healthy, live API reported commit `02c4b0a` with the database ready and AI available.
 >
-> **🧪 Repository checks:** 27 Nov 2026 — 119 server tests, 38 client tests, lint, production build, 39 sitemap URLs, 42 route documents, clean-URL/404 checks passed. See [AUDIT/RUN_ALL_REPORT.md](AUDIT/RUN_ALL_REPORT.md).
+> **🧪 Repository checks:** 30 Nov 2026 — 120 server tests, 38 client tests (158 total), lint, production build, 39 sitemap URLs, 42 route documents, clean-URL/404 checks passed. See [AUDIT/RUN_ALL_REPORT.md](AUDIT/RUN_ALL_REPORT.md).
 
 ---
 
 ## 📸 Screenshots
 
-All screenshots captured from live production at **1440 × 900**.
+14 production captures: portfolio, admin and system pages at **1440 × 900**; blog and tools pages at **1286 × 894**. The `home.png` and `system.png` captures predate small UI changes and are labelled accordingly in [the docs](docs/).
 
 ### Home & Public Pages
 
@@ -189,7 +193,7 @@ All screenshots captured from live production at **1440 × 900**.
 - **No network calls** — all logic in `client/src/lib/devtools.js` pure functions
 - **JWT decoder warns** — "Does not verify signature; do not trust for auth"
 - **Hash ≠ password storage** — UI states: "Use bcrypt/scrypt/Argon2 for passwords"
-- **Tested** — 38 client tests covering edge cases, malformed input, large payloads
+- **Tested** — 38 client tests across tool logic, SEO build and blog taxonomy
 
 ### Tools in Action
 
@@ -207,7 +211,7 @@ All screenshots captured from live production at **1440 × 900**.
 - **Shareable pagination** — `?page=` in URL for Projects/Skills/Certificates
 - **Kinetic Brutalism** — Acid/ink/pink palette, hard borders, offset shadows, marquee, count-up, scroll reveals
 - **Responsive** — Desktop/tablet/mobile with full-screen menu
-- **Accessibility** — Skip link, semantic landmarks, keyboard traps, visible focus, `prefers-reduced-motion`
+- **Accessibility** — Skip link, semantic landmarks, visible focus, `prefers-reduced-motion`
 - **SEO Complete** — Route docs, JSON-LD, OG/Twitter, sitemap, RSS, llms.txt, robots, security.txt, manifest
 - **Real 404s** — `404.html` with HTTP 404 + `noindex`, not soft 200
 - **Self-hosted fonts** — Inter + Space Mono via Fontsource, zero Google Fonts requests
@@ -246,7 +250,7 @@ All screenshots captured from live production at **1440 × 900**.
 | Layer | Technology | Version | Why |
 |:---|:---|:---|:---|
 | **UI Framework** | React | 18 | Component model, concurrent features |
-| **Router** | React Router | 7 | Client-side routing, data loaders |
+| **Router** | React Router | 7 | Client-side routes, nested layout, URL state |
 | **Build Tool** | Vite | 6 | Fast HMR, optimized production builds |
 | **Styling** | Tailwind CSS + Custom | 4 | Utility workflow + Kinetic Brutalism design system |
 | **HTTP Client** | Axios | 1.15 | Interceptors, timeout, retry |
@@ -259,7 +263,7 @@ All screenshots captured from live production at **1440 × 900**.
 | **Security** | Helmet, CORS, express-rate-limit | Latest | Headers, origin allowlist, abuse limits |
 | **Uploads** | Multer + Cloudinary | Latest | Memory-buffered, 5 MB limit |
 | **Email** | Nodemailer + Gmail API | Latest | HTTPS delivery on Render |
-| **AI** | Google Gemini | 1.5 Flash Lite | On-demand explanations |
+| **AI** | Google Gemini | 3.5 Flash Lite | On-demand explanations, 20 s timeout |
 | **Local Runtime** | Docker Compose | v2 | Reproducible full-stack env |
 | **CI/CD** | GitHub Actions | Latest | 7 jobs: lint, test, build, deploy, smoke |
 | **Hosting** | Vercel, Render, TiDB | Managed | Static frontend, Node API, managed DB |
@@ -372,7 +376,7 @@ MK-PORTFOLIO/
 │   ├── routes/                 # REST route definitions
 │   ├── scripts/                # DB lifecycle, hash, Gmail auth, email tests
 │   ├── services/               # Gemini integration
-│   ├── tests/                  # 119 server unit tests
+│   ├── tests/                  # 120 server unit tests (15 files)
 │   ├── utils/                  # sessionState, sessionConfig, adminAuth, security
 │   ├── Dockerfile              # Production API image
 │   └── server.js               # Bootstrap, graceful shutdown
@@ -475,7 +479,7 @@ npm run build     # Production build + route docs + sitemap + RSS + llms.txt
 # Backend
 cd ../server
 npm run check     # Syntax check
-npm test          # 119 tests
+npm test          # 120 tests
 npm run db:check  # Verify schema & counts
 ```
 
@@ -770,7 +774,7 @@ curl -X POST https://mk-portfolio-api.onrender.com/api/auth/logout-all \
 |:---|:---|
 | `projects` | Title, description, GitHub URL, demo URL, image |
 | `skills` | Name, proficiency level (0–100) |
-| `certificates` | Title, issuer, date, credential URL, image |
+| `certificates` | Title, issuer, optional verification link, optional image |
 | `messages` | Contact form submissions |
 | `admin_sessions` | Opaque sessions: token hash, CSRF, expiry, revocation |
 
@@ -801,7 +805,7 @@ npm run db:check     # Verify tables, columns, charset, counts
 | # | Job | Verifies |
 |:---|:---|:---|
 | 1 | **Repository Hygiene** | No `.env`, secrets, `node_modules`, `dist`, build output tracked |
-| 2 | **Server Syntax & Tests** | Node syntax + 119 server tests |
+| 2 | **Server Syntax & Tests** | Node syntax + 120 server tests |
 | 3 | **Client Tests, Lint & Build** | 38 client tests + ESLint + production build (42 route docs, 39 sitemap URLs) |
 | 4 | **Lint Dockerfiles** | Hadolint on all 3 Dockerfiles |
 | 5 | **Build & Test Full Stack** | Compose stack up, MySQL/API/Nginx, schema/seed, API/auth/update tests |
@@ -933,7 +937,7 @@ GEMINI_API_KEY is not configured - AI endpoints return 502.
 | `npm test` | `client/` | 38 client unit tests |
 | `npm run seo:build` | `client/` | Regenerate SEO from existing `dist` |
 | `npm run dev` | `server/` | API with file watching |
-| `npm test` | `server/` | 119 server tests |
+| `npm test` | `server/` | 120 server tests |
 | `npm run check` | `server/` | Syntax check |
 | `npm run db:setup` | `server/` | Create DB + schema |
 | `npm run db:seed` | `server/` | Load baseline content |
@@ -1015,6 +1019,6 @@ Full Stack Developer — Maharashtra, India
 
 ---
 
-*Last updated: 27 November 2026 — Pipeline green, production verified, blog layout fix deployed.*
+*Last updated: 30 November 2026 — 158 local tests passing, pipeline green, production verified at commit `02c4b0a`.*
 
 </div>
